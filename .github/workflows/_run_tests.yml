@@ -102,7 +102,7 @@ jobs:
       # Chrome 158.
       - name: Install Chrome 157 for the system tests
         id: setup-chrome
-        uses: browser-actions/setup-chrome@v2
+        uses: browser-actions/setup-chrome@v2.2.0
         with:
           chrome-version: 157
           install-chromedriver: true
@@ -118,7 +118,7 @@ jobs:
           /usr/local/bin/chrome --headless=new --dump-dom about:blank > /dev/null
 
       - name: Install Ruby and gems
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.336.0
         with:
           working-directory: tmp/starter
           bundler-cache: true
@@ -126,7 +126,7 @@ jobs:
       - name: Enable corepack
         run: corepack enable
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v6.5.0
         with:
           node-version-file: tmp/starter/.nvmrc
           cache: 'yarn'
@@ -140,7 +140,7 @@ jobs:
           core_dir: tmp/core
 
       - name: asset cache
-        uses: actions/cache@v5
+        uses: actions/cache@v5.1.0
         with:
           path: |
             tmp/starter/public/assets
@@ -152,7 +152,7 @@ jobs:
             asset-cache-${{ runner.os }}-
 
       - name: runtime log cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v5.1.0
         with:
           path: |
             tmp/starter/tmp/parallel_runtime_test.log
@@ -210,14 +210,14 @@ jobs:
         shell: bash
 
       - name: Upload Parallel Test Runtime Log
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: parallel_runtime_test_${{ matrix.parallel_test_groups }}.log
           path: tmp/starter/tmp/parallel_runtime_test.log
 
       - name: Upload Test Coverage Data
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: test_coverage_${{ matrix.parallel_test_groups }}.log
@@ -225,7 +225,7 @@ jobs:
           include-hidden-files: true
 
       - name: Upload Test Summary Logs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: test_summary_${{ matrix.parallel_test_groups }}.log
@@ -245,7 +245,7 @@ jobs:
           fi
 
       - name: Upload Error Screenshots
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         if: steps.check-for-error-screenshots.outputs.exists == 'true'
         with:
           name: error_screenshots_${{ matrix.parallel_test_groups }}.zip
