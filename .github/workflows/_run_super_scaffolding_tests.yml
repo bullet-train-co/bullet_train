@@ -94,6 +94,32 @@ jobs:
           target_dir: tmp/core
           repository: bullet-train-co/bullet_train-core
 
+      # Chrome 158 rejects the `origin: '*'` that Capybara 3.40.0 passes to Storage.clearDataForOrigin on every session
+      # reset, so every system test errors with "invalid argument: * is not a valid URL" (teamcapybara/capybara#2865;
+      # fixed on Capybara's main branch, not yet released). The system tests use Capybara's :selenium_chrome_headless
+      # driver, which names no browser, so chromedriver launches the first `chrome` it finds, the runner image's
+      # /opt/google/chrome/chrome. These steps put Chrome for Testing 157 ahead of it in chromedriver's search
+      # (/usr/local/bin) and have Selenium use the matching chromedriver (SE_CHROMEDRIVER). Ubuntu 24.04's AppArmor
+      # lets only profiled browsers, such as the image's Chrome, create the user namespaces Chrome's sandbox needs,
+      # so that restriction is lifted for this job. Remove both steps once Capybara has a release that handles
+      # Chrome 158.
+      - name: Install Chrome 157 for the system tests
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: 157
+          install-chromedriver: true
+
+      - name: Use Chrome 157 and its chromedriver
+        run: |
+          sudo ln -sf "${{ steps.setup-chrome.outputs.chrome-path }}" /usr/local/bin/chrome
+          echo "SE_CHROMEDRIVER=${{ steps.setup-chrome.outputs.chromedriver-path }}" >> "$GITHUB_ENV"
+          /usr/local/bin/chrome --version
+          "${{ steps.setup-chrome.outputs.chromedriver-path }}" --version
+          sysctl kernel.apparmor_restrict_unprivileged_userns
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          /usr/local/bin/chrome --headless=new --dump-dom about:blank > /dev/null
+
       - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
