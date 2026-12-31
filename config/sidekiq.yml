@@ -6,6 +6,8 @@ production:
 :queues:
   - critical
   - default
+  # Outgoing webhook deliveries (`config.outgoing_webhooks[:delivery_queue]`).
+  - webhooks
   - mailers
   - low
   - action_mailbox_routing
