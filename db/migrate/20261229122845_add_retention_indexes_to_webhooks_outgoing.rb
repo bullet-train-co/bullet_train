@@ -1,5 +1,5 @@
 # This migration comes from bullet_train-outgoing_webhooks (originally 20261119000003)
-# Indexes used by delivery history retention. See "Delivery History Retention" in docs/webhooks/outgoing.md.
+# Indexes used by delivery history retention. See docs/webhooks/outgoing/delivery.md.
 # - deliveries.created_at and events.created_at: find rows older than the retention period.
 # - deliveries.event_id: keep events that still have deliveries (the existing index starts with endpoint_id).
 # - deliveries.duplicate_of_id (partial, only marked duplicates): keep deliveries that duplicates point at.

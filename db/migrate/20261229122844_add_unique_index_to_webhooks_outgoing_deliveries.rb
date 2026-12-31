@@ -1,5 +1,5 @@
 # This migration comes from bullet_train-outgoing_webhooks (originally 20261119000002)
-# Step 2 of the delivery deduplication upgrade. See "Delivery Deduplication" in docs/webhooks/outgoing.md.
+# Step 2 of the delivery deduplication upgrade. See docs/webhooks/outgoing/upgrading.md.
 #
 # Adds a unique index so each endpoint gets at most one (non-duplicate) delivery per event.
 # If the table already has duplicate deliveries, this migration does NOT fail and does NOT delete
