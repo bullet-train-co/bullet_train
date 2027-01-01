@@ -39,29 +39,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@bullet-train/bullet-train-sortable@npm:1.46.0":
-  version: 1.46.0
-  resolution: "@bullet-train/bullet-train-sortable@npm:1.46.0"
+"@bullet-train/bullet-train-sortable@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@bullet-train/bullet-train-sortable@npm:1.47.0"
   dependencies:
     "@hotwired/stimulus": "npm:^3.0.1"
     "@rails/request.js": "npm:^0.0.6"
-  checksum: 10c0/6631c4cc8ce06b90cf139deaa60cb6a2f2d9f2fc897cb3a5e95c2b2c5080876df82aa676be32787135a5870a8d386498a840155257e7f8366aca79caf35093ee
+  checksum: 10c0/b3a37beb20817bba11256f3a41accb0d69ab9fc70db21d75480bcfb558bc81152d10f7e7fc47d202ae544d3cbd20afe6d19299ca03e8cbd5a9e8abb9f9b434a1
   languageName: node
   linkType: hard
 
-"@bullet-train/bullet-train@npm:1.46.0":
-  version: 1.46.0
-  resolution: "@bullet-train/bullet-train@npm:1.46.0"
+"@bullet-train/bullet-train@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@bullet-train/bullet-train@npm:1.47.0"
   dependencies:
     "@domchristie/turn": "npm:^3.1.1"
     "@hotwired/stimulus": "npm:^3.0.1"
-  checksum: 10c0/61ac567f6e21f3d4922896cf5063d883a0c16f8c35b61ae25f43cff59c579792d270791f82eb64c1a9c59f331c7f8d4f2af046c001ccad5c988e8c7f10c12a6d
+  checksum: 10c0/877056c170253f71cf5f775f1fbb2cd16d95f7bf164fdf039667c0feda523599f156364738a764e81ea7a5a9939ff4621e46417033241134ecd47e87bbb8b769
   languageName: node
   linkType: hard
 
-"@bullet-train/fields@npm:1.46.0":
-  version: 1.46.0
-  resolution: "@bullet-train/fields@npm:1.46.0"
+"@bullet-train/fields@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@bullet-train/fields@npm:1.47.0"
   dependencies:
     "@hotwired/stimulus": "npm:^3.0.1"
     "@simonwep/pickr": "npm:^1.8.1"
@@ -75,7 +75,7 @@ __metadata:
     tributejs: "npm:^5.1.3"
     trix: "npm:^2.0.1"
     zxcvbn: "npm:^4.4.2"
-  checksum: 10c0/5c3c3d57e5bdbec466284eb26689bc3cd33073f0ce4e507d0735275a79b31bab7f9941115a19896bd0240aa1d744e00b719da158278939bfe9c6164c924eb2a2
+  checksum: 10c0/a422c60e26d1cbab45a3927a8a5d0b625bd9e3736b5d30217e8b1aa423160a90b5c3223b6882e4d2e2cbeaec379dcf5be364e7c0545c9e006136f2c94624335e
   languageName: node
   linkType: hard
 
@@ -990,9 +990,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "app@workspace:."
   dependencies:
-    "@bullet-train/bullet-train": "npm:1.46.0"
-    "@bullet-train/bullet-train-sortable": "npm:1.46.0"
-    "@bullet-train/fields": "npm:1.46.0"
+    "@bullet-train/bullet-train": "npm:1.47.0"
+    "@bullet-train/bullet-train-sortable": "npm:1.47.0"
+    "@bullet-train/fields": "npm:1.47.0"
     "@esbuild-plugins/node-globals-polyfill": "npm:^0.2.3"
     "@fullhuman/postcss-purgecss": "npm:9.1.0"
     "@hotwired/stimulus": "npm:^3.2.2"
