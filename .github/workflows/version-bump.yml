@@ -47,10 +47,10 @@ jobs:
       with:
         author: "${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>"
         committer: "${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>"
-        commit-message: "BT-Core version bump: ${{ inputs.versionBump }} - ${{ steps.bump-core.outputs.NEW_VERSION_NUMBER }}"
+        commit-message: "Bump Bullet Train core to ${{ steps.bump-core.outputs.NEW_VERSION_NUMBER }}"
         branch: "core-version-bump/${{ steps.bump-core.outputs.NEW_VERSION_NUMBER }}"
         delete-branch: true
-        title: "BT-Core version bump: ${{ inputs.versionBump }} - ${{ steps.bump-core.outputs.NEW_VERSION_NUMBER }}"
+        title: "Bump Bullet Train core to ${{ steps.bump-core.outputs.NEW_VERSION_NUMBER }}"
         add-paths: "Gemfile, Gemfile.lock, package.json, yarn.lock"
         token: ${{ secrets.UPGRADE_PR_PAT }}
         body: |
