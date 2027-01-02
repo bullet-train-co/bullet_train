@@ -53,6 +53,9 @@ class WebhooksSystemTest < ApplicationSystemTestCase
     click_on "Create Endpoint"
     assert_text("Endpoint was successfully created.")
 
+    # Deliver the registration ping separately from the events under test.
+    perform_enqueued_jobs
+
     # trigger the webhook event.
     within_primary_menu_for(display_details) do
       click_on "Creative Concepts"
@@ -176,6 +179,7 @@ class WebhooksSystemTest < ApplicationSystemTestCase
     fill_in "URL", with: "#{Capybara.app_host}/webhooks/incoming/bullet_train_webhooks"
     click_on "Create Endpoint"
     assert_text("Endpoint was successfully created.")
+    perform_enqueued_jobs
 
     # trigger the webhook event.
     within_primary_menu_for(display_details) do
@@ -198,6 +202,7 @@ class WebhooksSystemTest < ApplicationSystemTestCase
 
       perform_enqueued_jobs
     end
+    assert_equal "scaffolding/completely_concrete/tangible_thing.deleted", Webhooks::Incoming::BulletTrainWebhook.last.data["event_type"]
 
     if disable_developer_menu?
       visit account_team_webhooks_outgoing_endpoints_path(@another_user.current_team)
